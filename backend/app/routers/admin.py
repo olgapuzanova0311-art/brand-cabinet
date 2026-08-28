@@ -59,6 +59,16 @@ def create_product(payload: ProductCreateRequest, db: Session = Depends(get_db))
     return product
 
 
+@router.delete("/products/{product_id}")
+def delete_product(product_id: int, db: Session = Depends(get_db)):
+    product = db.get(Product, product_id)
+    if not product:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Товар не найден")
+    db.delete(product)
+    db.commit()
+    return {"deleted": product_id}
+
+
 @router.post("/sync-all")
 def sync_all(db: Session = Depends(get_db)):
     return yandex_sync.full_resync(db)
