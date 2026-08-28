@@ -5,6 +5,9 @@ import { ApiError, createOrder, getProducts, type Product } from '../api/client'
 import PageLayout from '../components/PageLayout'
 import OrderModal from '../components/OrderModal'
 
+// TODO: заменить на актуальную ссылку на менеджера, если понадобится другой аккаунт.
+const TELEGRAM_MANAGER_URL = 'https://t.me/puzanovateam'
+
 export default function Catalog() {
   const navigate = useNavigate()
 
@@ -68,8 +71,9 @@ export default function Catalog() {
         comment: data.comment || undefined,
       })
       setSelectedProduct(null)
-      setSuccessMessage('Заявка отправлена! Следить за статусом можно в разделе «Мои заявки».')
-      setTimeout(() => setSuccessMessage(null), 4000)
+      setSuccessMessage('Заявка отправлена! Переводим в Telegram для связи с менеджером…')
+      window.open(TELEGRAM_MANAGER_URL, '_blank', 'noopener,noreferrer')
+      setTimeout(() => setSuccessMessage(null), 8000)
     } catch (err) {
       if (err instanceof ApiError && err.kind === 'unauthorized') {
         navigate('/login')
@@ -84,7 +88,17 @@ export default function Catalog() {
   return (
     <PageLayout title="Каталог">
       {successMessage && (
-        <div className="mb-4 rounded-xl bg-green-50 px-4 py-3 text-sm text-green-700">{successMessage}</div>
+        <div className="mb-4 flex flex-col gap-2 rounded-xl bg-green-50 px-4 py-3 text-sm text-green-700">
+          <p>{successMessage}</p>
+          <a
+            href={TELEGRAM_MANAGER_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold underline underline-offset-2"
+          >
+            Открыть Telegram вручную →
+          </a>
+        </div>
       )}
 
       {collections.length > 0 && (
