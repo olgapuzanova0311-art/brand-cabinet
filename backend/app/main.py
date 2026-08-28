@@ -1,12 +1,18 @@
+from pathlib import Path
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
-from app.database import Base, engine
+from app.database import Base, engine, run_startup_migrations
 from app.routers import admin, auth, me, orders, products
 
 Base.metadata.create_all(bind=engine)
+run_startup_migrations()
 
 app = FastAPI(title="Brand Cabinet API")
+
+app.mount("/static", StaticFiles(directory=Path(__file__).parent / "static"), name="static")
 
 # TODO: перед продакшеном сузить allow_origins до конкретного домена фронтенда
 # (например, https://your-frontend.up.railway.app) вместо "*".

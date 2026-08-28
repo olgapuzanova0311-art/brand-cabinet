@@ -45,6 +45,7 @@ class Product(Base):
     price: Mapped[float] = mapped_column(Float)
     collection: Mapped[Optional[str]] = mapped_column(String(255), nullable=True, index=True)
     image_url: Mapped[Optional[str]] = mapped_column(String(1000), nullable=True)
+    external_url: Mapped[Optional[str]] = mapped_column(String(1000), nullable=True)
     in_stock: Mapped[bool] = mapped_column(Boolean, default=True)
 
     orders: Mapped[list["Order"]] = relationship(back_populates="product")

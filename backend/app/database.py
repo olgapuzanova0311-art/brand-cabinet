@@ -1,4 +1,4 @@
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, inspect, text
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
 from app.config import settings
@@ -29,3 +29,18 @@ def get_db():
         yield db
     finally:
         db.close()
+
+
+def run_startup_migrations() -> None:
+    """Lightweight column-add migrations for a project without Alembic.
+
+    Base.metadata.create_all only creates missing tables, not missing columns
+    on tables that already exist — this patches that gap for simple additions.
+    """
+    inspector = inspect(engine)
+    if "products" not in inspector.get_table_names():
+        return
+    columns = {col["name"] for col in inspector.get_columns("products")}
+    if "external_url" not in columns:
+        with engine.begin() as conn:
+            conn.execute(text("ALTER TABLE products ADD COLUMN external_url VARCHAR(1000)"))

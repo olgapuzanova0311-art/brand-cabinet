@@ -54,6 +54,7 @@ class ProductResponse(BaseModel):
     price: float
     collection: Optional[str]
     image_url: Optional[str]
+    external_url: Optional[str]
     in_stock: bool
 
 
@@ -63,6 +64,7 @@ class ProductCreateRequest(BaseModel):
     price: float
     collection: Optional[str] = None
     image_url: Optional[str] = None
+    external_url: Optional[str] = None
     in_stock: bool = True
 
 

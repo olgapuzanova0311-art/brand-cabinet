@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { ExternalLink } from 'lucide-react'
 import { ApiError, createOrder, getProducts, type Product } from '../api/client'
 import PageLayout from '../components/PageLayout'
 import OrderModal from '../components/OrderModal'
@@ -142,6 +143,17 @@ export default function Catalog() {
                 >
                   {product.in_stock ? 'Оформить заявку' : 'Нет в наличии'}
                 </button>
+                {product.external_url && (
+                  <a
+                    href={product.external_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-1 rounded-xl border border-brand-accent py-2 text-sm font-semibold text-brand-accent"
+                  >
+                    Смотреть на Ozon
+                    <ExternalLink size={14} />
+                  </a>
+                )}
               </div>
             </div>
           ))}
